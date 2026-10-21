@@ -29,7 +29,7 @@ Notes:
 
 ## Creating a new post
 
-Create `_posts/YYYY-MM-DD-slug.markdown` with this front matter (an empty post is just this front matter with no body):
+Create `_posts/YYYY-MM-DD-slug.md` with this front matter (an empty post is just this front matter with no body):
 
 ```yaml
 ---
