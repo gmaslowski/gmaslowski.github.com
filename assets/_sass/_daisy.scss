@@ -106,6 +106,29 @@ h1,h2,h3,h4{font-family:$heading-font; letter-spacing:-.3px; line-height:1.12}
   background-size:cover; background-position:center;
 }
 .featured .fbody{padding:10px 26px 10px 6px}
+// ── Fallback cover for posts without an image ──────────────────────────────
+.thumb.cover, .fimg.cover{
+  position:relative; overflow:hidden; display:flex; align-items:flex-end; justify-content:flex-start;
+  background-color:$navbar-bg;
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba($accent-2,.55), transparent 55%),
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:auto, 18px 18px, 18px 18px;
+}
+.thumb.cover::after, .fimg.cover::after{
+  content:""; position:absolute; left:0; bottom:0; width:100%; height:4px;
+  background:linear-gradient(90deg, $accent, $accent-2);
+}
+.cover-mark{
+  position:relative; z-index:1; padding:0 14px 16px; max-width:100%;
+  font-family:$code-font; font-weight:600; font-size:17px; line-height:1.1;
+  color:#fff; text-transform:lowercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.thumb.cover .cat{display:none}
+.cover-mark::before{content:"#"; color:$accent-2; margin-right:2px}
+.fimg.cover .cover-mark{font-size:34px; padding:0 26px 30px}
+
 .kicker{color:$accent; font-weight:700; font-size:12px; letter-spacing:1.6px; text-transform:uppercase}
 .featured h3{font-size:28px; font-weight:800; line-height:1.12; margin:12px 0 14px}
 .featured h3 a{color:$ink}

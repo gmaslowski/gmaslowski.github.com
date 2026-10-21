@@ -51,7 +51,8 @@ layout: compress
       <ul class="cards">
         {% for post in blog %}
         <li class="card">
-          <a class="thumb" href="{{ site.url }}{{ post.url }}"{% if post.image %} style="background-image:url({{ site.url }}/{{ post.image }})"{% endif %}>
+          <a class="thumb{% unless post.image %} cover{% endunless %}" href="{{ site.url }}{{ post.url }}"{% if post.image %} style="background-image:url({{ site.url }}/{{ post.image }})"{% endif %}>
+            {% unless post.image %}<span class="cover-mark" aria-hidden="true">{{ post.tags.first | default: post.title | slice: 0, 12 }}</span>{% endunless %}
             {% if post.tags.first %}<span class="cat">{{ post.tags.first }}</span>{% endif %}
           </a>
           <div class="cbody">
@@ -70,7 +71,7 @@ layout: compress
 
     {% if featured %}
     <section class="featured">
-      <a class="fimg" href="{{ site.url }}{{ featured.url }}"{% if featured.image %} style="background-image:url({{ site.url }}/{{ featured.image }})"{% endif %}></a>
+      <a class="fimg{% unless featured.image %} cover{% endunless %}" href="{{ site.url }}{{ featured.url }}"{% if featured.image %} style="background-image:url({{ site.url }}/{{ featured.image }})"{% endif %}>{% unless featured.image %}<span class="cover-mark" aria-hidden="true">{{ featured.tags.first | default: featured.title | slice: 0, 12 }}</span>{% endunless %}</a>
       <div class="fbody">
         <div class="kicker">Blog Highlight</div>
         <h3><a href="{{ site.url }}{{ featured.url }}">{{ featured.title | markdownify | remove: "<p>" | remove: "</p>" }}</a></h3>
