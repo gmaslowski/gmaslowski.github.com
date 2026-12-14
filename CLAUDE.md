@@ -68,4 +68,6 @@ Standard Jekyll site:
 
 Greg writes about EV fleet charging (OCPP, ISO 15118, VDV 261), distributed systems, and software architecture. Tenix (tenix.eu) builds Charge Management Software for electric bus fleets.
 
+Style tweaks: Greg adjusts the look by feel, one small step at a time ("another 5% smaller"). Apply exactly the requested step, rebuild, confirm it compiled, report. No confirmation round for such tweaks.
+
 Blog voice: direct, technical, no buzzwords; show expertise through specifics, not claims. Newer posts go deep on real implementation problems, not overviews.
