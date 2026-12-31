@@ -1,0 +1,168 @@
+# Training catalogue rendered by _pages/trainings.html.
+# Fields per training: id, title, duration, audience, group (optional), summary (markdown),
+# outcomes (markdown list), topics, format (optional), prereqs, note (optional).
+# No prices here: quotes go out on request.
+
+groups:
+  - title: AI at work
+    trainings:
+      - id: ai-work-environment
+        title: AI work environment for teams
+        duration: 2 days (2 × 8 h)
+        audience: Business and office teams, no coding
+        group: Up to 10 people
+        summary: >-
+          The premise: a good working environment beats a clever question. On day one, each person
+          builds their own setup in [Claude](https://claude.ai): instructions, projects, a knowledge
+          base, tested queries and skills. Day two is about the team: company data through
+          connectors, one shared plugin, subagents with an independent checker, and a written AI
+          policy.
+        outcomes:
+          - Know how a language model works, where it gets things wrong and which company data may go into it
+          - Have personal instructions, projects and a knowledge base set up around your own work
+          - Turn repeatable procedures into skills, then share them across the team as one plugin
+          - Check results systematically and work under an AI policy, including the AI literacy duty in [Article 4 of the AI Act](https://artificialintelligenceact.eu/article/4/)
+        topics: [Claude, projects, knowledge base, query library, skills, connectors, team plugin, subagents, scheduled tasks, verification, AI policy, AI Act]
+        format: >-
+          Workshop, exercises in Claude. Standard variant on universal office tasks, or a tailored
+          variant on your own processes, with one to two weeks of practice between the days and a
+          follow-up session afterwards.
+        prereqs: A paid Claude plan for each participant. No technical background needed.
+
+  - title: Distributed systems and Kubernetes
+    trainings:
+      - id: kafka-fundamentals
+        title: Apache Kafka fundamentals
+        duration: 1 day (8 h)
+        audience: Developers and QA
+        group: 6 to 12 people
+        summary: >-
+          What [Apache Kafka](https://kafka.apache.org/) gives you, when it is the right tool, and
+          how to configure it so it survives load and broker failures. A short theory part, then a
+          group workshop: set up the cluster, write producers and consumers, run performance tests
+          and pick the configuration for a given use case.
+        outcomes:
+          - Explain what Kafka provides and in which situations it helps
+          - Implement producers and consumers with the Kafka client API
+          - Configure topics, producers and consumers for throughput, scalability, failover and replication
+          - Propose a Kafka-based design for a real problem and justify the configuration
+        topics: [cluster, brokers, topics, partitions, commit log, consumer groups, ISR, acks, performance tests, typical failures]
+        prereqs: >-
+          Linux and the command line, basics of deployment, HA and scalability, the difference
+          between sync and async integration, and programming in any language.
+        note: Administration, Kafka Streams, ksqlDB, serialization and monitoring are pointed out, not covered.
+
+      - id: kafka-streams
+        title: "Kafka Streams: stream processing"
+        duration: 1 day (7 h)
+        audience: Mid and senior developers
+        group: Up to 10 people
+        summary: >-
+          Process data streams directly in Kafka with
+          [Kafka Streams](https://kafka.apache.org/documentation/streams/), a library inside your
+          service instead of a separate processing cluster. About two hours of theory; the rest is
+          pair work, building a service that processes IoT telemetry to a given spec.
+        outcomes:
+          - Know what Kafka Streams can do and when to reach for it
+          - Process streams with both the high-level DSL and the low-level Processor API
+          - Handle stateful processing and time windows
+          - Write a working stream processing service
+        topics: [stateless processing, stateful processing, time windows, Streams DSL, Processor API, telemetry]
+        prereqs: Java or Scala experience and a working understanding of Kafka (the fundamentals training covers it).
+
+      - id: kubernetes-fundamentals
+        title: Kubernetes fundamentals
+        duration: 1 day (8 h)
+        audience: Experienced developers, QA and DevOps
+        group: 6 to 12 people
+        summary: >-
+          How [Kubernetes](https://kubernetes.io/) works and how to run a real system on it. The whole
+          day is a workshop: deploy a single pod, then a prepared system of two scalable
+          microservices with persistence, scale it, connect the services and expose it through an
+          nginx reverse proxy. Plus how the same looks on Azure and AWS.
+        outcomes:
+          - Understand what Kubernetes is and how it runs your workloads
+          - Deploy a set of applications and scale each one independently
+          - "Pick the right controller for the job: Deployment, StatefulSet or DaemonSet"
+          - Handle volumes, configuration, secrets and communication between services
+        topics: [pods, services, Deployments, StatefulSets, DaemonSets, namespaces, ingress, volumes, ConfigMaps, Secrets, health checks, kubectl, k9s]
+        prereqs: >-
+          Docker basics (build, tag, compose), the command line, load balancers, reverse proxies and
+          DNS, and the basics of HA, scalability and failover.
+        note: >-
+          Pointed out for later: automated deployments (GitLab CI, Azure DevOps) and running stateful
+          systems such as Akka Cluster, Cassandra or Kafka.
+
+      - id: vertx
+        title: "Vert.x: reactive systems on the JVM"
+        duration: 1 day (8 h)
+        audience: Mid and senior Java developers
+        group: Up to 10 people
+        summary: >-
+          Asynchronous, event-driven services with [Eclipse Vert.x](https://vertx.io/). The event
+          loop and the concurrency model first, then about six hours of hands-on work across the
+          modules you actually use: core, web, data access, MQTT, Kafka, circuit breaker, config,
+          health checks and testing.
+        outcomes:
+          - Understand how Vert.x achieves asynchrony and what each module is for
+          - Write concurrent code that handles a lot of work on very few threads
+          - Build microservices over HTTP/REST, MQTT and Kafka, with MongoDB for storage
+          - Cover the system with tests in Vert.x Unit
+        topics: [event loop, verticles, futures, event bus, request/response, publish/subscribe, timers, Vert.x Web, Web Client, MongoDB, MQTT, Kafka client, circuit breaker, config, health checks, Vert.x Unit]
+        prereqs: Java and the JVM, multithreaded programming, and a rough idea of what MQTT, Kafka and MongoDB are for.
+
+  - title: The JVM and persistence
+    trainings:
+      - id: production-ready-jvm
+        title: Production-ready JVM
+        duration: 1 day (7 h)
+        audience: Java developers, junior to senior
+        group: Up to 10 people
+        summary: >-
+          What you need when Java runs in production and something goes wrong. Individual hands-on
+          work, with only the theory you need in between: profiling, heap and thread dumps, flame
+          graphs, memory settings, monitoring in containers, and the usual causes of an
+          OutOfMemoryError.
+        outcomes:
+          - Profile an application and read a flame graph
+          - Analyze heap dumps with [Eclipse MAT](https://eclipse.dev/mat/) and thread dumps, and know what to look for
+          - Size JVM memory and set runtime parameters based on what you measured
+          - Pick monitoring tools for the JVM, also in containers, and monitor JDBC and JPA
+        topics: [profiling, flame graphs, heap dumps, Eclipse MAT, thread dumps, JVM memory, JVM flags, containers, JDBC, JPA, OutOfMemoryError]
+        prereqs: Java and a working knowledge of the JVM.
+
+      - id: jpa-in-practice
+        title: JPA in practice
+        duration: 2 days
+        audience: Java developers
+        summary: >-
+          [JPA](https://jakarta.ee/specifications/persistence/) with Hibernate, shown in code first
+          and explained second. Ten parts, from ORM basics and the entity lifecycle through mapping,
+          cascading, lazy loading, JPQL and the Criteria API to transactions, locking and the
+          first-level cache. Every part ends with exercises in a prepared Spring and Hibernate
+          project.
+        outcomes:
+          - Understand what an ORM solves, what it costs, and where the object and relational models clash
+          - Map entities, keys, embeddables, enums and every relationship type
+          - Control cascading and lazy loading instead of being surprised by them
+          - Write JPQL, named and Criteria API queries, and handle transactions and locking
+        topics: [ORM, entity lifecycle, persistence context, EntityManager, mapping, relationships, cascading, lazy loading, JPQL, named queries, Criteria API, repositories, transactions, locking, first-level cache]
+        prereqs: Java and basic SQL.
+
+      - id: jpa-advanced
+        title: "JPA advanced: caching, locking and performance"
+        duration: 1 day
+        audience: Java developers using JPA day to day
+        summary: >-
+          For teams that already run JPA in production. The second-level and query cache, what
+          concurrent access does to your entities, and performance work that starts with measuring:
+          the N+1 problem, indexes, read-only access that skips the persistence context, ID
+          pre-allocation. Exercises cover advanced mapping, inheritance strategies, the extended
+          persistence context and open session in view.
+        outcomes:
+          - Know where an entity lookup actually goes (persistence context, shared cache, JDBC driver, database) and in which order
+          - Configure the second-level and query cache where they pay off, and only there
+          - Choose between optimistic and pessimistic locking, and know when `@Version` is not incremented
+          - Find and fix typical JPA performance problems, starting from measurements
+        topics: [second-level cache, query cache, optimistic locking, pessimistic locking, N+1, fetch joins, ID pre-allocation, inheritance, embeddables, extended persistence context, open session in view]
+        prereqs: Hands-on JPA experience, or the JPA in practice training.

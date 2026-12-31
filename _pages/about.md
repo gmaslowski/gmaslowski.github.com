@@ -68,7 +68,7 @@ image: images/profile.jpg
     <p>CSMS and smart-charging strategy grounded in real OCPP, ISO 15118 and VDV 261 work, from architecture to depot operations and multi-vendor coordination.</p>
   </div>
 </div>
-<p class="services-note">Engagements are selective and scoped to what I can do well: a focused review, an ongoing advisory cadence, or help shaping a platform from the ground up.</p>
+<p class="services-note">Engagements are selective and scoped to what I can do well: a focused review, an ongoing advisory cadence, or help shaping a platform from the ground up. For hands-on workshops, see <a href="{{ site.url }}/trainings">Trainings</a>.</p>
 
 <h2 class="section-title">Let's talk</h2>
 <div class="about-contact">

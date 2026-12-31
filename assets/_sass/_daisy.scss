@@ -316,3 +316,27 @@ div.highlighter-rouge, figure.highlight{border:0; margin:0 0 22px}
   .section-title{font-size:26px}
   .post-head h1{font-size:30px}
 }
+
+// ── Trainings ──────────────────────────────────────────────────────────────
+.training-lead{font-size:17px; line-height:1.6; color:$ink; margin:6px 0 26px; max-width:700px}
+.training-how .service-card h3{min-height:0}
+.training-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px; align-items:start}
+.training-card{background:#fff; border:1px solid $line; border-radius:18px; padding:20px 22px; box-shadow:0 8px 22px rgba(15,30,35,.05)}
+.inner-post .training-card h3{font-size:19px; font-weight:700; margin:0 0 10px; color:$ink}
+.inner-post .training-meta{list-style:none; margin:0 0 14px; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.inner-post .training-meta li{margin:0; font-size:12px; font-weight:600; color:darken($accent,8%); background:#f0fbfb; border:1px solid $accent-soft; border-radius:999px; padding:2px 10px}
+.training-summary p{color:$muted; font-size:15px; line-height:1.6; margin:0 0 14px}
+.training-card h4{font-size:12px; text-transform:uppercase; letter-spacing:1.4px; font-weight:700; color:$accent; margin:0 0 6px}
+.inner-post .training-outcomes{margin:0 0 14px; padding-left:18px}
+.inner-post .training-outcomes li{color:$ink; font-size:15px; line-height:1.5; margin:5px 0}
+.training-details{border-top:1px solid $line; padding-top:10px}
+.training-details summary{cursor:pointer; font-size:14px; font-weight:600; color:$accent}
+.training-details summary:hover{color:darken($accent,8%)}
+.training-details .tech-tags{margin:10px 0 8px; line-height:2}
+.training-details .tech-tags code{border:0; font-size:12px; white-space:nowrap; display:inline-block; line-height:1.6; margin:0 4px 6px 0}
+.inner-post .training-details p{color:$muted; font-size:14px; line-height:1.55; margin:8px 0 0}
+.training-details strong{color:$ink}
+.inner-post .training-details p.training-note{color:$faint; font-size:13px}
+@media (max-width:760px){
+  .training-grid{grid-template-columns:1fr}
+}
