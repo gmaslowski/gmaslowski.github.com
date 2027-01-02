@@ -1,14 +1,21 @@
 # Training catalogue rendered by _pages/trainings.html.
-# Fields per training: id, title, duration, audience, group (optional), summary (markdown),
+# Group: title, short (tile label), trainings.
+# Training: id, icon (see _includes/icon.html), short + level + length (+ length_note) for the overview
+# tiles and card header, title, audience, group (optional), summary (markdown),
 # outcomes (markdown list), topics, format (optional), prereqs, note (optional).
 # No prices here: quotes go out on request.
 
 groups:
   - title: AI at work
+    short: AI at work
     trainings:
       - id: ai-work-environment
+        icon: ai
+        short: AI work environment
+        level: No coding needed
+        length: 2 days
+        length_note: 2 × 8 h
         title: AI work environment for teams
-        duration: 2 days (2 × 8 h)
         audience: Business and office teams, no coding
         group: Up to 10 people
         summary: >-
@@ -30,10 +37,15 @@ groups:
         prereqs: A paid Claude plan for each participant. No technical background needed.
 
   - title: Distributed systems and Kubernetes
+    short: Distributed systems
     trainings:
       - id: kafka-fundamentals
+        icon: kafka
+        short: Kafka fundamentals
+        level: Developers and QA
+        length: 8 h
+        length_note: 1 day
         title: Apache Kafka fundamentals
-        duration: 1 day (8 h)
         audience: Developers and QA
         group: 6 to 12 people
         summary: >-
@@ -53,8 +65,12 @@ groups:
         note: Administration, Kafka Streams, ksqlDB, serialization and monitoring are pointed out, not covered.
 
       - id: kafka-streams
+        icon: streams
+        short: Kafka Streams
+        level: Mid and senior
+        length: 7 h
+        length_note: 1 day
         title: "Kafka Streams: stream processing"
-        duration: 1 day (7 h)
         audience: Mid and senior developers
         group: Up to 10 people
         summary: >-
@@ -71,8 +87,12 @@ groups:
         prereqs: Java or Scala experience and a working understanding of Kafka (the fundamentals training covers it).
 
       - id: kubernetes-fundamentals
+        icon: kubernetes
+        short: Kubernetes fundamentals
+        level: Mid level and up
+        length: 8 h
+        length_note: 1 day
         title: Kubernetes fundamentals
-        duration: 1 day (8 h)
         audience: Experienced developers, QA and DevOps
         group: 6 to 12 people
         summary: >-
@@ -94,8 +114,12 @@ groups:
           systems such as Akka Cluster, Cassandra or Kafka.
 
       - id: vertx
+        icon: vertx
+        short: Vert.x
+        level: Mid and senior
+        length: 8 h
+        length_note: 1 day
         title: "Vert.x: reactive systems on the JVM"
-        duration: 1 day (8 h)
         audience: Mid and senior Java developers
         group: Up to 10 people
         summary: >-
@@ -112,10 +136,15 @@ groups:
         prereqs: Java and the JVM, multithreaded programming, and a rough idea of what MQTT, Kafka and MongoDB are for.
 
   - title: The JVM and persistence
+    short: JVM and persistence
     trainings:
       - id: production-ready-jvm
+        icon: jvm
+        short: Production-ready JVM
+        level: Junior to senior
+        length: 7 h
+        length_note: 1 day
         title: Production-ready JVM
-        duration: 1 day (7 h)
         audience: Java developers, junior to senior
         group: Up to 10 people
         summary: >-
@@ -132,8 +161,11 @@ groups:
         prereqs: Java and a working knowledge of the JVM.
 
       - id: jpa-in-practice
+        icon: database
+        short: JPA in practice
+        level: Java developers
+        length: 2 days
         title: JPA in practice
-        duration: 2 days
         audience: Java developers
         summary: >-
           [JPA](https://jakarta.ee/specifications/persistence/) with Hibernate, shown in code first
@@ -150,8 +182,11 @@ groups:
         prereqs: Java and basic SQL.
 
       - id: jpa-advanced
+        icon: database-fast
+        short: JPA advanced
+        level: Experienced with JPA
+        length: 1 day
         title: "JPA advanced: caching, locking and performance"
-        duration: 1 day
         audience: Java developers using JPA day to day
         summary: >-
           For teams that already run JPA in production. The second-level and query cache, what

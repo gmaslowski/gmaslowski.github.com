@@ -1,14 +1,25 @@
+{% capture nav_links %}<a href="{{ site.url }}/posts">Articles</a>
+      <a href="{{ site.url }}/projects">Lab</a>
+      <a href="{{ site.url }}/trainings">Trainings</a>
+      <a href="{{ site.url }}/about">About</a>{% endcapture %}
 <nav class="navbar">
   <div class="navbar-in">
     <a class="brand" href="{{ site.url }}">maslowski<b>.cloud</b></a>
     <div class="nav-mid">
-      <a href="{{ site.url }}/posts">Articles</a>
-      <a href="{{ site.url }}/projects">Lab</a>
-      <a href="{{ site.url }}/trainings">Trainings</a>
-      <a href="{{ site.url }}/about">About</a>
+      {{ nav_links }}
     </div>
     <div class="nav-right">
       <span class="social">{% include social-links.html %}</span>
     </div>
+    <details class="nav-menu">
+      <summary aria-label="Menu">
+        <svg class="i-open" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </summary>
+      <div class="nav-drop">
+        {{ nav_links }}
+        <span class="social">{% include social-links.html %}</span>
+      </div>
+    </details>
   </div>
 </nav>

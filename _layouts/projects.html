@@ -12,9 +12,9 @@ layout: compress
 
   <article class="page-wrap">
     <div class="post-head">
-      <div class="kicker">Lab</div>
+      <div class="kicker">{{ page.kicker | default: "Lab" }}</div>
       <h1>{{ page.title }}</h1>
-      {% if page.description %}<div class="meta"><span>{{ page.description }}</span></div>{% endif %}
+      {% if page.description %}<p class="page-lead">{{ page.description }}</p>{% endif %}
     </div>
 
     <ul class="project-showcase">
@@ -30,7 +30,7 @@ layout: compress
           <span class="project-date">{{ post.date | date: '%d %b %Y' }}</span>
           <h2><a href="{{ post.link }}">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" }}</a></h2>
           <p>{{ post.description }}</p>
-          <a class="project-link" href="{{ post.link }}">View project &rarr;</a>
+          <a class="project-link" href="{{ post.link }}">View project &rsaquo;</a>
         </div>
       </li>
       {% endif %}

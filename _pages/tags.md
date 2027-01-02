@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Tag Archive
+kicker: Archive
 description: "An archive of posts sorted by tag."
 permalink: /tags.html
 ---

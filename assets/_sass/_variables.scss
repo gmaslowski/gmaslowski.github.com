@@ -30,3 +30,11 @@ $code-font:    "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 // break points
 $small: 750px;
 $sidebar-break: 64em;
+
+// ── Shared surface system (one card look across all pages) ────────────────
+$content-max:  1200px;  // every page container (navbar pill aligns to the same 1144 px inner width)
+$reading-max:  760px;   // running text inside articles
+$radius:       18px;    // cards, panels, highlight blocks
+$shadow:       0 8px 22px rgba(15,30,35,.05);
+$shadow-hover: 0 16px 40px rgba(15,30,35,.10);
+$tint:         #f2fbfb; // the only tinted surface: highlight blocks (About intro, quote, contact)

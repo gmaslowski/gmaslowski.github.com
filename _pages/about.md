@@ -1,6 +1,7 @@
 ---
 layout: page-no-shares
 title: Greg Maslowski
+kicker: About
 description: "CTO · Software architect · EV enthusiast"
 permalink: /about.html
 image: images/profile.jpg

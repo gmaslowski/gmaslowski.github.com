@@ -10,7 +10,7 @@ layout: compress
   <div class="bg-deco"></div>
   {% include header.html %}
 
-  <article class="page-wrap">
+  <article class="page-wrap reading">
     <div class="post-head">
       <div class="kicker">Article</div>
       <h1>{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
@@ -22,7 +22,7 @@ layout: compress
 
     {% if page.image %}
     {% capture hero_img %}{% if page.image contains '://' %}{{ page.image }}{% else %}{{ site.url }}/{{ page.image }}{% endif %}{% endcapture %}
-    <div class="post-hero-img" style="background-image:url({{ hero_img }})"></div>
+    <div class="post-hero" style="--hero:url('{{ hero_img }}')"><img src="{{ hero_img }}" alt="{{ page.title | strip_html }}"></div>
     {% endif %}
 
     <div class="inner-post">

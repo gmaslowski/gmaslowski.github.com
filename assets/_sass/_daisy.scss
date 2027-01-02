@@ -23,10 +23,10 @@ a:hover{color:darken($accent,6%)}
 img{max-width:100%; height:auto}
 h1,h2,h3,h4{font-family:$heading-font; letter-spacing:-.3px; line-height:1.12}
 
-.wrap{max-width:1200px; margin:0 auto; padding:0 28px}
+.wrap{max-width:$content-max; margin:0 auto; padding:0 28px}
 
 // ── Floating pill navbar ───────────────────────────────────────────────────
-.navbar{position:sticky; top:0; z-index:40; margin:0 auto; max-width:1160px; padding:18px 16px 0}
+.navbar{position:sticky; top:0; z-index:40; margin:0 auto; max-width:$content-max - 24px; padding:18px 16px 0}
 // mask the strip above the pill, so scrolled content does not show over the navbar;
 // fixed attachment keeps it aligned with the .bg-deco backdrop behind it
 .navbar::before{
@@ -49,11 +49,27 @@ h1,h2,h3,h4{font-family:$heading-font; letter-spacing:-.3px; line-height:1.12}
 .navbar .nav-right .social li{margin:0}
 .navbar .nav-right .social a{color:#aeb6b9; font-size:15px; line-height:1}
 .navbar .nav-right .social a:hover{color:#fff}
+// mobile menu (shown below 600 px, where .nav-mid and .nav-right are hidden)
+.nav-menu{display:none; position:relative}
+.nav-menu summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  width:38px; height:38px; margin:-6px -8px -6px 0; border-radius:999px; color:#dfe4e6}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu summary:hover{color:#fff; background:rgba(255,255,255,.08)}
+.nav-menu .i-close, .nav-menu[open] .i-open{display:none}
+.nav-menu[open] .i-close{display:block}
+.nav-drop{position:absolute; right:-14px; top:calc(100% + 26px); min-width:230px; display:flex; flex-direction:column;
+  background:$navbar-bg; border-radius:$radius; padding:10px; box-shadow:0 14px 34px rgba(8,12,14,.28)}
+.nav-drop > a{color:#dfe4e6; font-size:16px; font-weight:500; padding:11px 14px; border-radius:12px}
+.nav-drop > a:hover{color:#fff; background:rgba(255,255,255,.08)}
+.nav-drop .social ul{display:flex; gap:18px; list-style:none; margin:8px 0 0; padding:14px 14px 6px; border-top:1px solid rgba(255,255,255,.10)}
+.nav-drop .social li{margin:0}
+.nav-drop .social a{color:#aeb6b9; font-size:16px}
+.nav-drop .social a:hover{color:#fff}
 
 // ── Hero ───────────────────────────────────────────────────────────────────
 .hero{text-align:center; padding:62px 20px 26px}
 .hero .pill{
-  display:inline-block; background:$accent-soft; color:darken($accent,4%);
+  display:inline-block; background:$accent-soft; color:darken($accent,6%);
   font-size:13px; font-weight:600; padding:6px 16px; border-radius:999px; margin-bottom:22px;
 }
 .hero h1{font-size:60px; font-weight:800; letter-spacing:-1.4px; line-height:1.03}
@@ -74,10 +90,10 @@ h1,h2,h3,h4{font-family:$heading-font; letter-spacing:-.3px; line-height:1.12}
 // ── Article card grid ──────────────────────────────────────────────────────
 .cards{display:grid; grid-template-columns:1fr 1fr; gap:24px; list-style:none}
 .card{
-  background:$card; border:1px solid $line; border-radius:20px; padding:14px;
-  display:flex; gap:16px; box-shadow:0 10px 30px rgba(15,30,35,.05); transition:.2s;
+  background:$card; border:1px solid $line; border-radius:$radius; padding:14px;
+  display:flex; gap:16px; box-shadow:$shadow; transition:.2s;
 }
-.card:hover{box-shadow:0 16px 40px rgba(15,30,35,.10); transform:translateY(-2px)}
+.card:hover{box-shadow:$shadow-hover; transform:translateY(-2px)}
 .card .thumb{
   flex:none; width:172px; height:150px; border-radius:14px; position:relative; overflow:hidden;
   background:$accent-soft; background-size:cover; background-position:center;
@@ -148,17 +164,24 @@ h1,h2,h3,h4{font-family:$heading-font; letter-spacing:-.3px; line-height:1.12}
 .inner-post a.btn-ghost:hover{color:darken($accent,6%)}
 
 // ── Article / page ─────────────────────────────────────────────────────────
-.page-wrap{max-width:820px; margin:0 auto; padding:40px 28px 80px}
-.post-head{text-align:center; padding:8px 0 6px}
+.page-wrap{max-width:$content-max; margin:0 auto; padding:40px 28px 80px}
+// long-form pages (articles, tags): the text column stays narrow, the header and hero use the full width
+.page-wrap.reading .inner-post{max-width:$reading-max; margin:0 auto}
+.post-head{text-align:center; padding:8px 0 26px}
 .post-head .kicker{display:inline-block}
-.post-head h1{font-size:40px; margin:14px auto 14px; max-width:760px; line-height:1.1}
+.post-head h1{font-size:44px; font-weight:800; letter-spacing:-1px; margin:14px auto 14px; max-width:900px; line-height:1.08}
+.post-head .page-lead{font-size:18px; line-height:1.6; color:$muted; max-width:680px; margin:0 auto}
 .post-head .meta{color:$faint; font-size:13px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; align-items:center}
-.post-hero-img{height:340px; border-radius:20px; margin:18px 0 8px; background:$accent-soft; background-size:cover; background-position:center; border:1px solid $line}
+// hero: full-width frame, the whole image centered (never cropped or upscaled), a blurred copy fills the sides
+.post-hero{position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:2.25/1; max-height:520px;
+  margin:18px 0 8px; border-radius:$radius; border:1px solid $line; overflow:hidden; background:$navbar-bg}
+.post-hero::before{content:""; position:absolute; inset:-40px; background:var(--hero) center/cover no-repeat; filter:blur(32px) saturate(1.1); opacity:.6}
+.post-hero img{position:relative; display:block; max-width:100%; max-height:100%; width:auto; height:auto; box-shadow:0 10px 34px rgba(0,0,0,.35)}
 
 .inner-post{font-size:17px}
 .inner-post p{margin:0 0 20px}
-.inner-post h2{font-size:28px; margin:38px 0 14px}
-.inner-post h3{font-size:20px; margin:28px 0 10px}
+.inner-post h2{font-size:28px; font-weight:700; margin:38px 0 14px}
+.inner-post h3{font-size:20px; font-weight:700; margin:28px 0 10px}
 .inner-post a{color:$accent; border-bottom:1px solid rgba(14,154,167,.3)}
 .inner-post a:hover{border-bottom-color:$accent}
 .inner-post ul, .inner-post ol{margin:0 0 20px; padding-left:22px}
@@ -176,7 +199,7 @@ h1,h2,h3,h4{font-family:$heading-font; letter-spacing:-.3px; line-height:1.12}
 // chips (tags) on article meta
 .tags{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0}
 .tags li{margin:0}
-.tags a{font-size:12px; color:$accent; background:$accent-soft; border-radius:999px; padding:2px 11px}
+.tags a{font-size:12px; font-weight:600; color:darken($accent,6%); background:$accent-soft; border-radius:999px; padding:2px 11px}
 
 // ── About custom blocks ────────────────────────────────────────────────────
 .about-image-wrapper{margin-bottom:22px; text-align:center}
@@ -188,44 +211,41 @@ h1,h2,h3,h4{font-family:$heading-font; letter-spacing:-.3px; line-height:1.12}
 .about-lane li{color:$muted; margin:6px 0}
 .lane-title{font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:1.4px}
 .lane-tech{color:$accent}
-.lane-ev{color:#2f80ed}
+.lane-ev{color:$accent}
 .tech-stack-groups{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0}
 .tech-stack-group{background:#fff; border:1px solid $line; border-radius:16px; padding:16px 18px}
 .tech-stack-label{font-size:12px; text-transform:uppercase; letter-spacing:1.4px; color:$faint}
 .tech-tags{margin-top:10px; line-height:2.1}
 .tech-tags code{font-family:$code-font; font-size:13px; color:darken($accent,6%); background:$accent-soft; border-radius:8px; padding:3px 9px; margin-right:4px}
-.about-contact{background:linear-gradient(135deg,#f2fbfb,#eef7ff); border:1px solid $line; border-radius:20px; padding:24px 28px; text-align:left; margin:0}
+.about-contact{background:$tint; border:1px solid $line; border-radius:$radius; padding:24px 28px; text-align:left; margin:0}
 .about-contact p{margin:0 0 16px; color:$muted; max-width:640px}
 .about-cta{display:flex; gap:12px; justify-content:flex-start; flex-wrap:wrap; margin-top:6px}
-.lane-arch{color:#7c4dff}
+.lane-arch{color:$accent}
 
 // ── About, redesigned: one calm rhythm, left-aligned ───────────────────────
 .about-hero{display:flex; gap:26px; align-items:center; margin:6px 0 30px;
-  background:#f2fbfb; border:1px solid $line; border-radius:18px;
-  padding:24px 26px; box-shadow:0 8px 22px rgba(15,30,35,.05)}
+  background:$tint; border:1px solid $line; border-radius:$radius;
+  padding:24px 26px; box-shadow:$shadow}
 .about-avatar{width:285px; height:285px; flex:none;
   border-radius:16px; border:3px solid #fff; box-shadow:0 4px 14px rgba(15,30,35,.10);
   object-fit:cover}
-.about-hero-text{align-self:center}
+.about-hero-text{align-self:center; max-width:680px}
 .about-hero .about-lead{text-align:left; margin:0 0 10px; font-size:15px; line-height:1.6; color:$ink}
 .about-hero-text > p{margin:0; color:$muted; font-size:15px; line-height:1.6}
 
-.inner-post .section-title{margin:44px 0 16px}
+.inner-post .section-title{font-size:28px; font-weight:800; margin:44px 0 16px}
 .about-roles{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin:0}
-.role{border:1px solid $line; border-radius:18px; padding:20px 22px; box-shadow:0 8px 22px rgba(15,30,35,.05)}
+.role{background:#fff; border:1px solid $line; border-radius:$radius; padding:20px 22px; box-shadow:$shadow}
 .role .role-label{display:block; font-family:$heading-font; font-weight:700; font-size:18px; color:$ink; margin-bottom:8px}
 .role p{color:$muted; font-size:15px; margin:0}
-.role-cto{background:#f0fbfb}
-.role-arch{background:#f5f3ff}
-.role-ev{background:#eff6ff}
 
 .inner-post blockquote.about-quote{
   margin:44px 0; padding:24px 28px; border:1px solid $line;
-  background:#f2fbfb; border-radius:18px; font-style:normal;
+  background:$tint; border-radius:$radius; font-style:normal;
   font-size:19px; line-height:1.55; color:$ink;
 }
 
-.stack-panel{margin:0; border:1px solid $line; border-radius:18px; padding:10px 24px 16px; background:#fff}
+.stack-panel{margin:0; border:1px solid $line; border-radius:$radius; padding:10px 24px 16px; background:#fff; box-shadow:$shadow}
 .stack-panel h2{font-size:28px; font-weight:800; letter-spacing:-.4px; color:$ink; margin:16px 0 10px}
 .stack-row{display:flex; gap:18px; align-items:baseline; padding:12px 0; border-top:1px solid $line}
 .stack-row:first-of-type{border-top:0}
@@ -236,10 +256,10 @@ h1,h2,h3,h4{font-family:$heading-font; letter-spacing:-.3px; line-height:1.12}
 .about-services h2{font-size:28px; font-weight:800; letter-spacing:-.4px; color:$ink; margin:0 0 8px}
 .services-intro{color:$muted; margin:0 0 20px; max-width:700px}
 .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
-.service-card{background:#fff; border:1px solid $line; border-radius:18px; padding:20px 22px; box-shadow:0 8px 22px rgba(15,30,35,.05)}
+.service-card{background:#fff; border:1px solid $line; border-radius:$radius; padding:20px 22px; box-shadow:$shadow}
 .service-card h3{font-size:18px; font-weight:700; margin:0 0 8px; color:$ink; min-height:2.4em}
 .service-card p{color:$muted; font-size:15px; margin:0}
-.services-note{color:$faint; font-size:13px; margin:18px 0 0}
+.services-note{color:$faint; font-size:13px; margin:18px 0 0; max-width:760px}
 
 @media (max-width:760px){
   .about-hero{flex-direction:column; align-items:flex-start; gap:18px}
@@ -265,18 +285,18 @@ h1,h2,h3,h4{font-family:$heading-font; letter-spacing:-.3px; line-height:1.12}
 .project-row{display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; margin:0}
 .project-row:nth-child(even) .project-figure{order:2}
 .project-row:nth-child(even) .project-info{order:1}
-.project-figure{display:block; border:none; line-height:0; border-radius:10px; overflow:hidden;
+.project-figure{display:block; border:none; line-height:0; border-radius:14px; overflow:hidden;
   position:relative; padding-top:56.25%; box-shadow:2px 4px 20px rgba(0,0,0,.16);
   transition:transform .25s ease, box-shadow .25s ease}
 .project-figure img{position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; margin:0; transition:transform .4s ease}
 .project-figure:hover{transform:translateY(-4px); box-shadow:2px 8px 28px rgba(0,0,0,.22)}
 .project-figure:hover img{transform:scale(1.04)}
-.project-info .project-date{display:block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:$faint; margin-bottom:8px}
+.project-info .project-date{display:block; font-size:13px; color:$faint; margin-bottom:8px}
 .project-info h2{font-family:$heading-font; font-size:26px; font-weight:700; line-height:1.2; margin:0 0 12px}
 .project-info h2 a{color:$ink; border:none}
 .project-info h2 a:hover{color:$accent}
 .project-info p{color:$muted; font-size:15px; line-height:1.65; margin:0 0 16px}
-.project-info .project-link{font-size:12px; font-weight:600; color:$accent; text-transform:uppercase; letter-spacing:.08em; border:none}
+.project-info .project-link{font-size:14px; font-weight:600; color:$accent; border:none}
 .project-info .project-link:hover{color:darken($accent,10%)}
 
 @media screen and (max-width:640px){
@@ -307,7 +327,8 @@ div.highlighter-rouge, figure.highlight{border:0; margin:0 0 22px}
   .hero h1{font-size:44px}
 }
 @media (max-width:600px){
-  .navbar .nav-mid{display:none}
+  .navbar .nav-mid, .navbar .nav-right{display:none}
+  .nav-menu{display:block}
   .hero{padding:42px 16px 18px}
   .hero h1{font-size:34px}
   .hero h1.hero-rotate{min-height:0}
@@ -318,25 +339,78 @@ div.highlighter-rouge, figure.highlight{border:0; margin:0 0 22px}
 }
 
 // ── Trainings ──────────────────────────────────────────────────────────────
-.training-lead{font-size:17px; line-height:1.6; color:$ink; margin:6px 0 26px; max-width:700px}
+// at-a-glance tiles
+.training-overview{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:4px 0 0}
+.inner-post a.training-tile{display:flex; flex-direction:column; gap:2px; padding:16px 16px 14px; background:#fff;
+  border:1px solid $line; border-radius:$radius; box-shadow:$shadow; color:$ink; transition:.2s}
+.inner-post a.training-tile:hover{box-shadow:$shadow-hover; transform:translateY(-2px); border-color:$accent-soft; color:$ink}
+.tile-icon{display:inline-flex; width:40px; height:40px; border-radius:12px; align-items:center; justify-content:center;
+  background:$accent-soft; color:darken($accent,6%); margin-bottom:10px}
+.tile-icon .icon{width:21px; height:21px}
+.tile-track{font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:$faint}
+.tile-name{font-family:$heading-font; font-weight:700; font-size:16px; line-height:1.25; color:$ink; overflow-wrap:anywhere}
+.tile-foot{display:flex; align-items:baseline; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid $line}
+.training-tile .tile-name{margin-bottom:12px}
+.tile-foot strong{font-family:$heading-font; font-weight:800; font-size:18px; color:$accent; white-space:nowrap}
+.tile-foot span{font-size:13px; color:$muted; line-height:1.3}
+
+// how it works
+.training-how{margin-top:30px}
 .training-how .service-card h3{min-height:0}
-.training-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px; align-items:start}
-.training-card{background:#fff; border:1px solid $line; border-radius:18px; padding:20px 22px; box-shadow:0 8px 22px rgba(15,30,35,.05)}
-.inner-post .training-card h3{font-size:19px; font-weight:700; margin:0 0 10px; color:$ink}
-.inner-post .training-meta{list-style:none; margin:0 0 14px; padding:0; display:flex; flex-wrap:wrap; gap:6px}
-.inner-post .training-meta li{margin:0; font-size:12px; font-weight:600; color:darken($accent,8%); background:#f0fbfb; border:1px solid $accent-soft; border-radius:999px; padding:2px 10px}
-.training-summary p{color:$muted; font-size:15px; line-height:1.6; margin:0 0 14px}
-.training-card h4{font-size:12px; text-transform:uppercase; letter-spacing:1.4px; font-weight:700; color:$accent; margin:0 0 6px}
-.inner-post .training-outcomes{margin:0 0 14px; padding-left:18px}
-.inner-post .training-outcomes li{color:$ink; font-size:15px; line-height:1.5; margin:5px 0}
-.training-details{border-top:1px solid $line; padding-top:10px}
+.how-icon{display:inline-flex; color:$accent; margin-bottom:8px}
+
+// track headings
+.inner-post .track-title{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+.track-count{font-family:$base-font; font-size:13px; font-weight:600; letter-spacing:0; color:$faint}
+
+// training cards: dark header band (same grid pattern as the fallback post covers), white body
+.training-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; align-items:start}
+.training-grid.single{grid-template-columns:1fr}
+.training-card{background:#fff; border:1px solid $line; border-radius:$radius; box-shadow:$shadow; overflow:hidden; scroll-margin-top:100px}
+.tc-head{position:relative; display:flex; gap:14px; align-items:center; padding:20px 22px 23px; color:#fff;
+  background-color:$navbar-bg;
+  background-image:
+    radial-gradient(circle at 92% 0%, rgba($accent-2,.38), transparent 55%),
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:auto, 18px 18px, 18px 18px}
+.tc-head::after{content:""; position:absolute; left:0; bottom:0; width:100%; height:3px; background:linear-gradient(90deg, $accent, $accent-2)}
+.tc-icon{flex:none; display:inline-flex; width:46px; height:46px; border-radius:14px; align-items:center; justify-content:center;
+  background:rgba($accent-2,.14); border:1px solid rgba($accent-2,.35); color:$accent-2}
+.tc-title{flex:1; min-width:0}
+.inner-post .tc-head h3{font-size:19px; font-weight:700; color:#fff; margin:0; line-height:1.2}
+.inner-post .tc-meta{margin:5px 0 0; font-size:13px; color:#aeb6b9; line-height:1.4}
+.tc-length{flex:none; text-align:right; line-height:1.05}
+.tc-length strong{display:block; font-family:$heading-font; font-weight:800; font-size:26px; color:$accent-2; white-space:nowrap}
+.tc-length span{display:block; font-size:12px; color:#aeb6b9; margin-top:4px}
+.tc-body{padding:20px 22px 18px}
+.single .tc-body{display:grid; grid-template-columns:1.3fr 1fr; gap:34px; align-items:start}
+.inner-post .training-summary p{color:$muted; font-size:15px; line-height:1.6; margin:0 0 16px}
+.training-card h4{font-size:12px; text-transform:uppercase; letter-spacing:1.4px; font-weight:700; color:$accent; margin:0 0 8px}
+.inner-post .tc-outcomes{list-style:none; margin:0 0 16px; padding:0}
+.inner-post .tc-outcomes li{position:relative; padding-left:28px; color:$ink; font-size:15px; line-height:1.5; margin:7px 0}
+.tc-outcomes li::before{content:"\2713"; position:absolute; left:0; top:2px; width:18px; height:18px; border-radius:50%;
+  background:$accent-soft; color:darken($accent,8%); font-size:11px; font-weight:700; line-height:18px; text-align:center}
+.training-details{border-top:1px solid $line; padding-top:12px}
 .training-details summary{cursor:pointer; font-size:14px; font-weight:600; color:$accent}
 .training-details summary:hover{color:darken($accent,8%)}
+.training-details.is-open{border-top:0; padding-top:0}
+.single .training-details.is-open{border-left:1px solid $line; padding-left:30px}
 .training-details .tech-tags{margin:10px 0 8px; line-height:2}
 .training-details .tech-tags code{border:0; font-size:12px; white-space:nowrap; display:inline-block; line-height:1.6; margin:0 4px 6px 0}
 .inner-post .training-details p{color:$muted; font-size:14px; line-height:1.55; margin:8px 0 0}
 .training-details strong{color:$ink}
 .inner-post .training-details p.training-note{color:$faint; font-size:13px}
-@media (max-width:760px){
+@media (max-width:980px){
+  .training-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
   .training-grid{grid-template-columns:1fr}
+  .single .tc-body{grid-template-columns:1fr; gap:6px}
+  .single .training-details.is-open{border-left:0; padding-left:0; border-top:1px solid $line; padding-top:14px}
 }
+@media (max-width:520px){
+  .tc-head{flex-wrap:wrap}
+  .tc-length{text-align:left; order:3; width:100%; padding-left:60px}
+  .tc-length strong, .tc-length span{display:inline; margin:0 8px 0 0}
+}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+@media (max-width:760px){ .post-hero{aspect-ratio:3/2} }

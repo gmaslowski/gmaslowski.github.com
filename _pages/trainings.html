@@ -1,50 +1,75 @@
 ---
 layout: page-no-shares
 title: Trainings
-description: "Hands-on workshops for engineering and business teams."
+kicker: Workshops
+description: "Hands-on trainings I have been running for engineering teams since 2014, from JPA and Kafka to Kubernetes and the JVM in production. The newest one is for whole teams: a working environment with AI."
 permalink: /trainings.html
 ---
+{% assign groups = site.data.trainings.groups %}
 
-<p class="training-lead">I have been running hands-on trainings for engineering teams since 2014. It started with JPA, then came Kafka, Kubernetes, Vert.x and the JVM in production, each one out of systems I worked on. The newest is for whole teams, not only engineers: building a working environment with AI.</p>
+<nav class="training-overview" aria-label="Trainings at a glance">
+  {% for g in groups %}{% for t in g.trainings %}
+  <a class="training-tile" href="#{{ t.id }}">
+    <span class="tile-icon">{% include icon.html name=t.icon %}</span>
+    <span class="tile-track">{{ g.short }}</span>
+    <span class="tile-name">{{ t.short }}</span>
+    <span class="tile-foot"><strong>{{ t.length }}</strong><span>{{ t.level }}</span></span>
+  </a>
+  {% endfor %}{% endfor %}
+</nav>
 
 <div class="services-grid training-how">
   <div class="service-card">
+    <span class="how-icon">{% include icon.html name="terminal" %}</span>
     <h3>Mostly workshop</h3>
     <p>Theory is there to get you to the keyboard. In most programs the lecture part takes about two hours of the day. The rest is writing code, deploying and debugging.</p>
   </div>
   <div class="service-card">
+    <span class="how-icon">{% include icon.html name="users" %}</span>
     <h3>Closed groups</h3>
     <p>One company, one group, up to 10 or 12 people. Small enough that everyone gets their exercise working.</p>
   </div>
   <div class="service-card">
+    <span class="how-icon">{% include icon.html name="pin" %}</span>
     <h3>On-site or remote</h3>
     <p>At your office or online, same program either way. Each training lists its prerequisites, so we can check the fit before booking.</p>
   </div>
 </div>
 
-{% for g in site.data.trainings.groups %}
-<h2 class="section-title">{{ g.title }}</h2>
-<div class="training-grid">
+{% for g in groups %}
+{% assign single = false %}{% if g.trainings.size == 1 %}{% assign single = true %}{% endif %}
+<h2 class="section-title track-title">{{ g.title }} <span class="track-count">{{ g.trainings.size }} {% if single %}training{% else %}trainings{% endif %}</span></h2>
+<div class="training-grid{% if single %} single{% endif %}">
   {% for t in g.trainings %}
+  {% capture details %}
+    <div class="tech-tags">{% for x in t.topics %}<code>{{ x }}</code> {% endfor %}</div>
+    {% if t.format %}<p><strong>Format:</strong> {{ t.format }}</p>{% endif %}
+    <p><strong>Prerequisites:</strong> {{ t.prereqs }}</p>
+    {% if t.note %}<p class="training-note">{{ t.note }}</p>{% endif %}
+  {% endcapture %}
   <article class="training-card" id="{{ t.id }}">
-    <h3>{{ t.title }}</h3>
-    <ul class="training-meta">
-      <li>{{ t.duration }}</li>
-      <li>{{ t.audience }}</li>
-      {% if t.group %}<li>{{ t.group }}</li>{% endif %}
-    </ul>
-    <div class="training-summary">{{ t.summary | markdownify }}</div>
-    <h4>You will be able to</h4>
-    <ul class="training-outcomes">
-      {% for o in t.outcomes %}<li>{{ o | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}
-    </ul>
-    <details class="training-details">
-      <summary>Topics and prerequisites</summary>
-      <div class="tech-tags">{% for x in t.topics %}<code>{{ x }}</code> {% endfor %}</div>
-      {% if t.format %}<p><strong>Format:</strong> {{ t.format }}</p>{% endif %}
-      <p><strong>Prerequisites:</strong> {{ t.prereqs }}</p>
-      {% if t.note %}<p class="training-note">{{ t.note }}</p>{% endif %}
-    </details>
+    <header class="tc-head">
+      <span class="tc-icon">{% include icon.html name=t.icon %}</span>
+      <div class="tc-title">
+        <h3>{{ t.title }}</h3>
+        <p class="tc-meta">{{ t.audience }}{% if t.group %} &middot; {{ t.group }}{% endif %}</p>
+      </div>
+      <div class="tc-length"><strong>{{ t.length }}</strong>{% if t.length_note %}<span>{{ t.length_note }}</span>{% endif %}</div>
+    </header>
+    <div class="tc-body">
+      <div class="tc-main">
+        <div class="training-summary">{{ t.summary | markdownify }}</div>
+        <h4>You will be able to</h4>
+        <ul class="tc-outcomes">
+          {% for o in t.outcomes %}<li>{{ o | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% if single %}
+      <div class="training-details is-open"><h4>Topics and prerequisites</h4>{{ details }}</div>
+      {% else %}
+      <details class="training-details"><summary>Topics and prerequisites</summary>{{ details }}</details>
+      {% endif %}
+    </div>
   </article>
   {% endfor %}
 </div>
